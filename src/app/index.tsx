@@ -1,5 +1,6 @@
+import BoxWord from "@/components/boxWord";
 import { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import getPlantArticle from "../api/wikipediaApi";
 
 export default function Index() {
@@ -11,14 +12,20 @@ export default function Index() {
   useEffect(() => {
     const fetchData = async () => {
       const result = await getPlantArticle("Pissenlit");
-      setRequest(result);
+      if (result) {
+        setRequest(result);
+      }
     };
     fetchData();
   }, []);
 
   return (
     <View style={styles.container}>
-      <Text>{request.text}</Text>
+      <View style={styles.titleContainer}>
+        {request.text.split(" ").map((word, index) => (
+          <BoxWord key={index} word={word} />
+        ))}
+      </View>
     </View>
   );
 }
@@ -28,5 +35,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    padding: 16,
+  },
+  titleContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    marginBottom: 16,
   },
 });
