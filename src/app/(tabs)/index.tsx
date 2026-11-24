@@ -1,7 +1,7 @@
 import BoxWord from "@/components/boxWord";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import getPlantArticle from "../api/wikipediaApi";
+import getPlantArticle from "../../api/wikipediaApi";
 
 export default function Index() {
   const [request, setRequest] = useState({
