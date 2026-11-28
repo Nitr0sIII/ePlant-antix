@@ -52,7 +52,7 @@ export default function Index() {
     const isInTitle = titleWord.some((w) => w.word === normalizedInput);
     const isInContent = contentWord.some((w) => w.word === normalizedInput);
 
-    if (isInTitle || isInContent) {
+    if (isInTitle) {
       setTitleWord((prevTitle) =>
         prevTitle.map((w) =>
           w.word === normalizedInput ? { ...w, isFound: true } : w,
@@ -60,14 +60,20 @@ export default function Index() {
       );
 
       setContentWord((prevContent) =>
+        prevContent.map((w) => {
+          return { ...w, isFound: true };
+        }),
+      );
+      console.log("Oui le titre");
+    } else if (isInContent) {
+      setContentWord((prevContent) =>
         prevContent.map((w) =>
           w.word === normalizedInput ? { ...w, isFound: true } : w,
         ),
       );
-
-      console.log("ouiii");
+      console.log("Ouii un mot");
     } else {
-      console.log("false");
+      console.log("nope rien toruve");
     }
 
     setInputText("");
