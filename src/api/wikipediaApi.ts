@@ -1,32 +1,21 @@
 export default async function getPlantArticle(
   title: string,
 ): Promise<{ title: string; text: string }> {
-  const baseUrl = "https://" + "fr.wikipedia.org/w/api.php";
+  const baseUrl = `https://fr.wikipedia.org/api/rest_v1/page/summary/${title}`;
 
-  const params = new URLSearchParams({
-    action: "query",
-    prop: "extracts",
-    exintro: "1",
-    explaintext: "1",
-    titles: title,
-    format: "json",
-    origin: "*",
-  });
-
-  const fullUrl = baseUrl + "?" + params.toString();
-
-  const response = await fetch(fullUrl, {
+  const response = await fetch(baseUrl, {
+    method: "GET",
     headers: {
-      "User-Agent": "PlantixGame/1.0 (contact@tonsite.fr)",
-    },  
+      "User-Agent": "ePlant'antix/1.0 (https://eplant.fr; contact@eplant.fr)",
+      Accept: "application/json",
+    },
   });
-
   const data = await response.json();
-  const pages = data.query.pages;
-  const pageId = Object.keys(pages)[0];
+
+  console.log(data);
 
   return {
-    title: pages[pageId].title,
-    text: pages[pageId].extract,
+    title: data.title,
+    text: data.extract,
   };
 }

@@ -1,6 +1,5 @@
-import BoxWord from "@/components/boxWord";
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import getPlantArticle from "../../api/wikipediaApi";
 
 export default function Index() {
@@ -21,11 +20,7 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.titleContainer}>
-        {request.text.split(" ").map((word, index) => (
-          <BoxWord key={index} word={word} />
-        ))}
-      </View>
+      <Text>Homee</Text>
     </View>
   );
 }

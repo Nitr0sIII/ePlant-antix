@@ -1,22 +1,29 @@
 import { StyleSheet, Text, View } from "react-native";
 
-type BoxWordProps = {
+interface wordType {
+  id: number;
   word: string;
-};
-
-export default function BoxWord({ word }: BoxWordProps) {
-  const spaceChaine = "  ".repeat(word.length);
+  isFound: boolean;
+}
+export default function BoxWord({ id, word, isFound }: wordType) {
+  const spaceChaine = "   ".repeat(word.length);
 
   const styles = StyleSheet.create({
-    box: {
+    notFoundBbox: {
       backgroundColor: "black",
       margin: 3,
+      borderRadius: 5,
+    },
+    foundBox: {
+      borderColor: "black",
+      margin: 3,
+      borderRadius: 5,
     },
   });
 
   return (
-    <View style={styles.box}>
-      <Text>{spaceChaine}</Text>
+    <View style={isFound ? styles.foundBox : styles.notFoundBbox}>
+      <Text>{isFound ? word : spaceChaine}</Text>
     </View>
   );
 }
