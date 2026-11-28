@@ -14,26 +14,24 @@ export default function Index() {
   const [titleWord, setTitleWord] = useState<wordType[]>([]);
   const [contentWord, setContentWord] = useState<wordType[]>([]);
   const [inputText, setInputText] = useState("");
+  const [totalTry, setTotalTry] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const name = PLANTS[Math.floor(Math.random() * PLANTS.length)];
         const result = await getPlantArticle(name);
-
         if (result) {
           const title = result.title.split(" ").map((word, index) => ({
             id: index,
             word: normalizeWord(word),
             isFound: false,
           }));
-
           const content = result.text.split(" ").map((word, index) => ({
             id: index,
             word: normalizeWord(word),
             isFound: false,
           }));
-
           setTitleWord(title);
           setContentWord(content);
         }
@@ -41,13 +39,14 @@ export default function Index() {
         console.error("Error", error);
       }
     };
-
     fetchData();
   }, []);
 
-  const checkWord = (wordInput: string) => {
-    const normalizedInput = normalizeWord(wordInput);
+  const handleSubmit = () => {
+    const normalizedInput = normalizeWord(inputText);
     if (!normalizedInput) return;
+
+    setTotalTry((prev) => prev + 1);
 
     const isInTitle = titleWord.some((w) => w.word === normalizedInput);
     const isInContent = contentWord.some((w) => w.word === normalizedInput);
@@ -58,22 +57,15 @@ export default function Index() {
           w.word === normalizedInput ? { ...w, isFound: true } : w,
         ),
       );
-
       setContentWord((prevContent) =>
-        prevContent.map((w) => {
-          return { ...w, isFound: true };
-        }),
+        prevContent.map((w) => ({ ...w, isFound: true })),
       );
-      console.log("Oui le titre");
     } else if (isInContent) {
       setContentWord((prevContent) =>
         prevContent.map((w) =>
           w.word === normalizedInput ? { ...w, isFound: true } : w,
         ),
       );
-      console.log("Ouii un mot");
-    } else {
-      console.log("nope rien toruve");
     }
 
     setInputText("");
@@ -89,28 +81,44 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <View>
-        <Text>Trouve ce mot !</Text>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Devine la plante</Text>
+        <View>
+          <Text>Essais : {totalTry}</Text>
+        </View>
       </View>
-      <View style={styles.titleContainer}>
-        {titleWord.map((w) => (
-          <BoxWord key={w.id} id={w.id} word={w.word} isFound={w.isFound} />
-        ))}
+
+      <View style={styles.mainContent}>
+        <View style={styles.titleCard}>
+          <Text style={styles.sectionLabel}>TITRE DE L'ARTICLE</Text>
+          <View style={styles.wordsWrapper}>
+            {titleWord.map((w) => (
+              <BoxWord key={w.id} id={w.id} word={w.word} isFound={w.isFound} />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.contentSection}>
+          <Text style={styles.sectionLabel}>DESCRIPTION</Text>
+          <View style={styles.wordsWrapper}>
+            {contentWord.map((w) => (
+              <BoxWord key={w.id} id={w.id} word={w.word} isFound={w.isFound} />
+            ))}
+          </View>
+        </View>
       </View>
-      <View style={styles.titleContainer}>
-        {contentWord.map((w) => (
-          <BoxWord key={w.id} id={w.id} word={w.word} isFound={w.isFound} />
-        ))}
+
+      <View style={styles.inputBar}>
+        <TextInput
+          style={styles.input}
+          onChangeText={setInputText}
+          placeholder="Proposer un mot..."
+          value={inputText}
+        />
+        <Pressable style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Valider</Text>
+        </Pressable>
       </View>
-      <TextInput
-        style={styles.input}
-        onChangeText={setInputText}
-        placeholder="Entrer un mot"
-        value={inputText}
-      />
-      <Pressable onPress={() => checkWord(inputText)}>
-        <Text>Entrer</Text>
-      </Pressable>
     </View>
   );
 }
@@ -118,22 +126,80 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 16,
+    backgroundColor: "#F9FAFB",
   },
-  titleContainer: {
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E7EB",
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#111827",
+  },
+  mainContent: {
+    flex: 1,
+    padding: 20,
+  },
+  sectionLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    color: "#6B7280",
+    marginBottom: 10,
+  },
+  titleCard: {
+    backgroundColor: "#FFFFFF",
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    marginBottom: 24,
+  },
+  contentSection: {
+    paddingHorizontal: 4,
+  },
+  wordsWrapper: {
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: "center",
-    marginBottom: 16,
+    gap: 6,
+  },
+  inputBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: "#FFFFFF",
+    borderTopWidth: 1,
+    borderTopColor: "#E5E7EB",
+    gap: 10,
   },
   input: {
-    height: 40,
-    margin: 12,
-    minWidth: 200,
-    borderWidth: 1,
-    padding: 10,
-    borderRadius: 5,
+    flex: 1,
+    height: 44,
+    backgroundColor: "#F3F4F6",
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    fontSize: 16,
+    color: "#111827",
+  },
+  button: {
+    height: 44,
+    paddingHorizontal: 20,
+    backgroundColor: "#111827",
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "600",
   },
 });
