@@ -30,8 +30,10 @@ export default function BoxWord({ id, word, isFound }: wordType) {
     },
     pressable: {
       minWidth: spaceChaine,
+      minHeight: 24,
       display: "flex",
       alignItems: "center",
+      justifyContent: "center",
     },
   });
 
