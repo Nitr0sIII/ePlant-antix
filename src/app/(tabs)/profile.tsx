@@ -1,6 +1,9 @@
-import { StyleSheet, View, Image, Text } from "react-native";
+import { StyleSheet, View, Image, Text, TouchableOpacity } from "react-native";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as ImagePicker from "expo-image-picker";
+
+const defaultAvatar = "https://via.placeholder.com/150";
 
 const palette = {
   background: "#E2E8E2",
@@ -15,6 +18,7 @@ export default function Profile() {
 
   const [minTry, setMinTry] = useState(0);
   const [minTime, setMinTime] = useState(0);
+  const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
 
   async function loadRecords() {
 
@@ -29,6 +33,27 @@ export default function Profile() {
     if (savedMinTime !== null) {
       setMinTime(parseInt(savedMinTime) || 0);
     }
+
+    const savedAvatarUrl = await AsyncStorage.getItem("avatarUrl");
+    
+    if (savedAvatarUrl !== null) {
+      setAvatarUrl(savedAvatarUrl);
+    }
+  }
+
+  async function pickImage() {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.7,
+    });
+
+    if (!result.canceled) {
+      const url = result.assets[0].uri;
+      setAvatarUrl(url);
+      await AsyncStorage.setItem("avatarUrl", url);
+    }
   }
 
   useEffect(() => {
@@ -39,9 +64,12 @@ export default function Profile() {
     <View style={styles.page}>
       <View style={styles.box}>
         <Image
-          source={{ uri: "https://via.placeholder.com/150" }}
+          source={{ uri: avatarUrl }}
           style={styles.image}
         />
+        <TouchableOpacity style={styles.button} onPress={pickImage}>
+          <Text style={styles.buttonText}>Changer la photo</Text>
+        </TouchableOpacity>
         <Text style={styles.tag}>JOUEUR</Text>
         <Text style={styles.name}>Monster Destroyer</Text>
       </View>
@@ -87,6 +115,18 @@ const styles = StyleSheet.create({
     borderRadius: 55,
     backgroundColor: palette.background,
     marginBottom: 14,
+  },
+  button: {
+    backgroundColor: palette.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 8,
+    marginBottom: 12,
+  },
+  buttonText: {
+    color: palette.textLight,
+    fontSize: 13,
+    fontWeight: "600",
   },
   tag: {
     fontSize: 11,
