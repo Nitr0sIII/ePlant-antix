@@ -3,10 +3,12 @@ import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const palette = {
+  background: "#E2E8E2",
+  card: "#FFFFFF",
   primary: "#355E49",
-  secondary: "#65706A",
-  accent: "#E2E8E2",
-  text: "#242B28",
+  border: "#C8D3C8",
+  textDark: "#242B28",
+  textLight: "#F4F7F5",
 };
 
 export default function Profile() {
@@ -14,49 +16,48 @@ export default function Profile() {
   const [minTry, setMinTry] = useState(0);
   const [minTime, setMinTime] = useState(0);
 
-  async function loadMinTry() {
+  async function loadRecords() {
 
-    const storedMinTry = await AsyncStorage.getItem("minTry");
-    if (storedMinTry !== null) {
-      setMinTry(parseInt(storedMinTry));
+    const savedMinTry = await AsyncStorage.getItem("minTry");
+
+    if (savedMinTry !== null) {
+      setMinTry(parseInt(savedMinTry) || 0);
     }
-  }
 
-  async function loadMinTime() {
-    const storedMinTime = await AsyncStorage.getItem("minTime");
-    if (storedMinTime !== null) {
-      setMinTime(parseInt(storedMinTime));
+    const savedMinTime = await AsyncStorage.getItem("minTime");
+
+    if (savedMinTime !== null) {
+      setMinTime(parseInt(savedMinTime) || 0);
     }
   }
 
   useEffect(() => {
-    loadMinTry();
-    loadMinTime();
+    loadRecords();
   }, []);
 
   return (
-    <View style={styles.container}>
-      {/* Profile content */}
-      <View style={styles.profileContainer}>
+    <View style={styles.page}>
+      <View style={styles.box}>
         <Image
           source={{ uri: "https://via.placeholder.com/150" }}
           style={styles.image}
         />
-        <Text style={styles.username}>Monster Destroyer</Text>
+        <Text style={styles.tag}>JOUEUR</Text>
+        <Text style={styles.name}>Monster Destroyer</Text>
       </View>
 
-      {/* Records */}
-      <View style={styles.recordsContainer}>
-        <Text style={styles.recordsTitle}>All personnal records</Text>
+      <View style={styles.box}>
+        <Text style={styles.heading}>Records personnels</Text>
 
-        <View style={styles.recordsBoxContainer}>
-          <View style={styles.recordBox}>
-            <Text style={styles.title}>try record:</Text>
-            <Text style={styles.number}>{minTry}</Text>
+        <View style={styles.row}>
+          <View style={styles.item}>
+            <Text style={styles.label}>Essais min</Text>
+            <Text style={styles.value}>{minTry}</Text>
           </View>
-          <View style={styles.recordBox}>
-            <Text style={styles.title}>Time record:</Text>
-            <Text style={styles.number}>{minTime}s</Text>
+
+          <View style={styles.item}>
+            <Text style={styles.label}>Temps min</Text>
+            <Text style={styles.value}>{minTime}s</Text>
           </View>
         </View>
       </View>
@@ -65,61 +66,75 @@ export default function Profile() {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  page: {
     flex: 1,
-    alignItems: "center",
-    padding: 16,
-    backgroundColor: palette.accent,
+    backgroundColor: palette.background,
+    padding: 20,
+    justifyContent: "center",
   },
-  profileContainer: {
+  box: {
     alignItems: "center",
-    backgroundColor: palette.secondary,
+    backgroundColor: palette.card,
     padding: 24,
-    borderRadius: 8,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+    marginBottom: 20,
   },
   image: {
-    width: 150,
-    height: 150,
-    borderRadius: 75,
-    marginBottom: 16,
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: palette.background,
+    marginBottom: 14,
   },
-  username: {
-    fontSize: 18,
-    fontWeight: "bold",
-    textAlign: "center",
-    color: palette.text,
-  },
-  recordsContainer: {
-    marginTop: 32,
-    width: "100%",
-    backgroundColor: palette.accent,
-    padding: 16,
-    borderRadius: 8,
-  },
-  recordsTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
+  tag: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 1.2,
+    color: palette.primary,
+    backgroundColor: palette.background,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
     marginBottom: 8,
-    color: palette.text,
   },
-  recordsBoxContainer: {
+  name: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: palette.textDark,
+    textAlign: "center",
+  },
+  heading: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: palette.textDark,
+    marginBottom: 14,
+    alignSelf: "flex-start",
+  },
+  row: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    gap: 12,
+    width: "100%",
   },
-  recordBox: {
+  item: {
+    flex: 1,
     alignItems: "center",
     backgroundColor: palette.primary,
-    padding: 16,
-    borderRadius: 8,
+    paddingVertical: 18,
+    paddingHorizontal: 12,
+    borderRadius: 12,
   },
-  title: {
-    fontSize: 14,
-    fontWeight: "bold",
-    color: palette.text,
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: palette.textLight,
+    opacity: 0.9,
+    marginBottom: 6,
   },
-  number: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: palette.text,
+  value: {
+    fontSize: 24,
+    fontWeight: "800",
+    color: palette.textLight,
   },
 });
