@@ -1,28 +1,21 @@
-import { useEffect, useState } from "react";
+import SelectorPressable from "@/components/selectorPressable";
+import { LEVEL_CATE } from "@/data/levelCategory";
 import { StyleSheet, Text, View } from "react-native";
-import getPlantArticle from "../../api/wikipediaApi";
 
-export default function Index() {
-  const [request, setRequest] = useState({
-    title: "title",
-    text: "content",
-  });
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const result = await getPlantArticle("Pissenlit");
-      if (result) {
-        setRequest(result);
-      }
-    };
-    fetchData();
-  }, []);
-
+export default function Home() {
   return (
     <View style={styles.container}>
       <Text>Homee</Text>
+
+      {LEVEL_CATE.map((key, index) => (
+        <SelectorPressable
+          key={key}
+          name={key}
+          callBack={() => console.log("press")}
+        />
+      ))}
     </View>
-  );
+  );  
 }
 
 const styles = StyleSheet.create({
