@@ -15,6 +15,7 @@ export default function Index() {
   const [contentWord, setContentWord] = useState<wordType[]>([]);
   const [inputText, setInputText] = useState("");
   const [totalTry, setTotalTry] = useState(0);
+  const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -40,6 +41,9 @@ export default function Index() {
       }
     };
     fetchData();
+    setInterval(() => {
+      setSeconds((prev) => prev + 1);
+    }, 1000);
   }, []);
 
   const handleSubmit = () => {
@@ -85,6 +89,7 @@ export default function Index() {
         <Text style={styles.headerTitle}>Devine la plante</Text>
         <View>
           <Text>Essais : {totalTry}</Text>
+          <Text>Temps : {seconds}</Text>
         </View>
       </View>
 
