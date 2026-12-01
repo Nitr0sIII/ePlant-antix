@@ -24,7 +24,7 @@ interface PlantArticleType {
   category: string;
 }
 
-export default function Home() {
+export default function Game() {
   const [difficulty, setDifficulty] = useState("");
   const [category, setCategory] = useState<String[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
