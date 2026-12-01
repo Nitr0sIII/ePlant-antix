@@ -1,7 +1,7 @@
-import { StyleSheet, View, Image, Text, TouchableOpacity } from "react-native";
-import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
+import { useEffect, useState } from "react";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const defaultAvatar = "https://via.placeholder.com/150";
 
@@ -15,13 +15,11 @@ const palette = {
 };
 
 export default function Profile() {
-
   const [minTry, setMinTry] = useState(0);
   const [minTime, setMinTime] = useState(0);
   const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
 
   async function loadRecords() {
-
     const savedMinTry = await AsyncStorage.getItem("minTry");
 
     if (savedMinTry !== null) {
@@ -35,7 +33,7 @@ export default function Profile() {
     }
 
     const savedAvatarUrl = await AsyncStorage.getItem("avatarUrl");
-    
+
     if (savedAvatarUrl !== null) {
       setAvatarUrl(savedAvatarUrl);
     }
@@ -63,10 +61,7 @@ export default function Profile() {
   return (
     <View style={styles.page}>
       <View style={styles.box}>
-        <Image
-          source={{ uri: avatarUrl }}
-          style={styles.image}
-        />
+        <Image source={{ uri: avatarUrl }} style={styles.image} />
         <TouchableOpacity style={styles.button} onPress={pickImage}>
           <Text style={styles.buttonText}>Changer la photo</Text>
         </TouchableOpacity>

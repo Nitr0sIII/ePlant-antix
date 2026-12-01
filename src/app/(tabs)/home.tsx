@@ -18,10 +18,19 @@ interface WordType {
   isFound: boolean;
 }
 
+interface PlantArticleType {
+  wikiTitle: string;
+  difficulty: string;
+  category: string;
+}
+
 export default function Home() {
   const [difficulty, setDifficulty] = useState("");
   const [category, setCategory] = useState<String[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
+  
+  const [selectedArticle, setSelectedArticle] = useState<PlantArticleType | null>(null);
+
   const [titleWord, setTitleWord] = useState<WordType[]>([]);
   const [contentWord, setContentWord] = useState<WordType[]>([]);
   const [inputText, setInputText] = useState("");
@@ -35,6 +44,7 @@ export default function Home() {
     setSeconds(0);
     setTitleWord([]);
     setContentWord([]);
+    setSelectedArticle(null);
 
     const fetchData = async () => {
       try {
@@ -55,6 +65,8 @@ export default function Home() {
 
         const randomArticle =
           filteredArticles[Math.floor(Math.random() * filteredArticles.length)];
+
+        setSelectedArticle(randomArticle);
 
         const result = await getPlantArticle(randomArticle.wikiTitle);
         if (result) {
@@ -132,7 +144,16 @@ export default function Home() {
           >
             <Text style={styles.backButtonText}>Retour</Text>
           </Pressable>
-          <Text style={styles.headerTitle}>Devine la plante</Text>
+          
+          <View style={styles.gameInfoContainer}>
+            <Text style={styles.headerTitle}>
+              {selectedArticle ? selectedArticle.category : "Chargement..."}
+            </Text>
+            <Text style={styles.headerSubtitle}>
+              {selectedArticle ? `Difficulté : ${selectedArticle.difficulty}` : ""}
+            </Text>
+          </View>
+
           <View style={styles.statsContainer}>
             <Text style={styles.statText}>Essais : {totalTry}</Text>
             <Text style={styles.statText}>Temps : {seconds}s</Text>
@@ -175,6 +196,10 @@ export default function Home() {
             onChangeText={setInputText}
             placeholder="Proposer un mot..."
             value={inputText}
+            onSubmitEditing={handleSubmit}
+            submitBehavior="submit"
+            returnKeyType="send"
+            autoFocus={true}
           />
           <Pressable style={styles.buttonGame} onPress={handleSubmit}>
             <Text style={styles.buttonText}>Valider</Text>
@@ -306,10 +331,22 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#E5E7EB",
   },
+  gameInfoContainer: {
+    alignItems: "center",
+    flex: 1,
+    paddingHorizontal: 10,
+  },
   headerTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "700",
     color: "#111827",
+    textAlign: "center",
+  },
+  headerSubtitle: {
+    fontSize: 12,
+    color: "#4B5563",
+    marginTop: 2,
+    textAlign: "center",
   },
   backButton: {
     paddingVertical: 4,
