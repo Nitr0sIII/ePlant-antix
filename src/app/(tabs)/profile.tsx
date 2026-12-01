@@ -5,7 +5,7 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const defaultAvatar = "https://via.placeholder.com/150";
 
-const palette = {
+export const palette = {
   background: "#E2E8E2",
   card: "#FFFFFF",
   primary: "#355E49",

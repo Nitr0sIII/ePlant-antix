@@ -1,0 +1,129 @@
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+  Pressable,
+  ScrollView,
+} from "react-native";
+import { router } from "expo-router";
+import { PLANT_ARTICLES } from "../../data/data";
+import { palette } from "./profile";
+
+export default function index() {
+  return (
+    <View>
+      {/* Header Section */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Bienvenue sur ePlant-antix</Text>
+      </View>
+
+      {/* Cards Section */}
+      <View style={styles.container}>
+        <View style={styles.card}>
+          <Text style={styles.title}>Mes Plantes</Text>
+          <Text style={styles.description}>
+            Découvrez vos plantes et leurs besoins spécifiques pour les garder
+            en bonne santé.
+          </Text>
+        </View>
+        <View style={styles.card}>
+          <Text style={styles.title}>Mes Plantes</Text>
+          <Text style={styles.description}>
+            Découvrez vos plantes et leurs besoins spécifiques pour les garder
+            en bonne santé.
+          </Text>
+        </View>
+      </View>
+
+      {/* Database Section */}
+      <View style={styles.containerData}>
+        <FlatList
+          data={PLANT_ARTICLES}
+          keyExtractor={(item) => String(item.wikiTitle)}
+          numColumns={2}
+          renderItem={({ item }) => (
+            <Pressable onPress={() => router.push(`/${item.wikiTitle}`)}>
+              <View style={styles.smallCard}>
+                <Text style={styles.smallTitle}>{item.wikiTitle}</Text>
+                <Text style={styles.categoryTag}>{item.category}</Text>
+              </View>
+            </Pressable>
+          )}
+        />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: palette.background,
+    padding: 14,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: palette.textDark,
+    textAlign: "center",
+  },
+  container: {
+    backgroundColor: palette.background,
+    padding: 10,
+    justifyContent: "center",
+  },
+  card: {
+    alignItems: "center",
+    backgroundColor: palette.primary,
+    padding: 10,
+    margin: 5,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: palette.textLight,
+    textAlign: "center",
+  },
+  description: {
+    fontSize: 16,
+    color: palette.textLight,
+    textAlign: "center",
+  },
+  containerData: {
+    backgroundColor: palette.card,
+    padding: 20,
+  },
+  smallCard: {
+    width: 140,
+    height: 120,
+    alignItems: "center",
+    backgroundColor: palette.primary,
+    padding: 10,
+    margin: 10,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+    marginBottom: 20,
+  },
+  smallTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: palette.textLight,
+    textAlign: "center",
+  },
+  categoryTag: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: palette.textDark,
+    backgroundColor: palette.background,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    marginTop: 8,
+  },
+});
