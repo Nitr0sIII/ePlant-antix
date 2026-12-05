@@ -11,15 +11,16 @@ export const PLANT_CATEGORIES = [
   "Autre végétal",
 ];
 
-export const DIFFICULTY_LEVELS = ["Facile", "Intermédiaire", "Difficile"];
+export const DIFFICULTY_LEVELS = [
+  "Facile",
+  "Intermédiaire",
+  "Difficile",
+  "Toute Difficulte",
+];
 
-export interface PlantArticle {
-  wikiTitle: string;
-  category: string;
-  difficulty: string;
-}
+import { PlantArticleType } from "@/interface/plantArticleType";
 
-export const PLANT_ARTICLES: PlantArticle[] = [
+export const PLANT_ARTICLES: PlantArticleType[] = [
   // liste par IA hein... c'est plus simple pour une base d'exemple hihi
   { wikiTitle: "Pomme", category: "Fruit", difficulty: "Facile" },
   { wikiTitle: "Banane", category: "Fruit", difficulty: "Facile" },
