@@ -3,8 +3,16 @@ import { normalizeWord } from "@/utils/normalize";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const saveRecords = async (finalTries: number, finalSeconds: number) => {
-  await AsyncStorage.setItem("minTry", finalTries.toString());
-  await AsyncStorage.setItem("minTime", finalSeconds.toString());
+  const savedMinTry = await AsyncStorage.getItem("minTry");
+  const savedMinTime = await AsyncStorage.getItem("minTime");
+
+  if (savedMinTime === null || finalSeconds < Number(savedMinTime)) {
+    await AsyncStorage.setItem("minTime", finalSeconds.toString());
+  }
+
+  if (savedMinTry === null || finalTries < Number(savedMinTry)) {
+    await AsyncStorage.setItem("minTry", finalTries.toString());
+  }
 };
 
 export const createWordObject = (word: string, index: number) => ({

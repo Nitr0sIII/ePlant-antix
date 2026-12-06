@@ -3,7 +3,7 @@ import BoxWord from "@/components/boxWord";
 import * as DATA from "@/data/data";
 import { PlantArticleType } from "@/interface/plantArticleType";
 import { WordType } from "@/interface/wordType";
-import * as HG_Service from "@/service/gameService";
+import * as GS from "@/service/gameService";
 import { stylesCss } from "@/styles/styles";
 import { normalizeWord } from "@/utils/normalize";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -44,10 +44,9 @@ export default function GameScreen() {
   const [seconds, setSeconds] = useState(0);
   const [isWin, setIsWin] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (isWin) return;
     const normalizedInput = normalizeWord(inputText);
-    if (!normalizedInput) return;
 
     setTotalTry((prev) => prev + 1);
 
@@ -55,16 +54,29 @@ export default function GameScreen() {
     const isInContent = contentWord.some((w) => w.word === normalizedInput);
 
     if (isInTitle) {
-      setTitleWord((prevTitle) =>
-        prevTitle.map((w) =>
-          w.word === normalizedInput ? { ...w, isFound: true } : w,
-        ),
+      const updatedTitle = titleWord.map((w) =>
+        w.word === normalizedInput ? { ...w, isFound: true } : w,
       );
+
+      setTitleWord(updatedTitle);
       setContentWord((prevContent) =>
         prevContent.map((w) =>
           w.word === normalizedInput ? { ...w, isFound: true } : w,
         ),
       );
+
+      const allTitleWordFound = updatedTitle.every((t) => t.isFound);
+      if (allTitleWordFound) {
+        await GS.saveRecords(totalTry + 1, seconds);
+        setContentWord((prevContent) =>
+          prevContent.map((w) => ({
+            ...w,
+            isFound: true,
+          })),
+        );
+
+        setIsWin(true);
+      }
     } else if (isInContent) {
       setContentWord((prevContent) =>
         prevContent.map((w) =>
@@ -90,7 +102,7 @@ export default function GameScreen() {
   // Init game
   useEffect(() => {
     const fetchData = async () => {
-      const filteredArticles = HG_Service.filterPlantArticles(
+      const filteredArticles = GS.filterPlantArticles(
         DATA.PLANT_ARTICLES,
         difficulty,
         category,
@@ -104,8 +116,8 @@ export default function GameScreen() {
       const result = await getPlantArticle(randomArticle.wikiTitle);
 
       if (result) {
-        const title = result.title.split(" ").map(HG_Service.createWordObject);
-        const content = result.text.split(" ").map(HG_Service.createWordObject);
+        const title = result.title.split(" ").map(GS.createWordObject);
+        const content = result.text.split(" ").map(GS.createWordObject);
 
         setTitleWord(title);
         setContentWord(content);
