@@ -1,15 +1,10 @@
+import { WordType } from "@/interface/wordType";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-interface wordType {
-  id: number;
-  word: string;
-  isFound: boolean;
-}
-
 const spaceUnit = 10;
 
-export default function BoxWord({ id, word, isFound }: wordType) {
+export default function BoxWord({ id, word, isFound }: WordType) {
   const [pressState, setPressState] = useState(false);
   const spaceChaine = spaceUnit * word.length;
 
@@ -36,7 +31,6 @@ export default function BoxWord({ id, word, isFound }: wordType) {
       justifyContent: "center",
     },
   });
-
   return (
     <View style={isFound ? styles.foundBox : styles.notFoundBbox}>
       <Pressable style={styles.pressable} onPress={() => setPressState(true)}>

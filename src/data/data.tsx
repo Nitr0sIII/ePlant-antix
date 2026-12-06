@@ -15,7 +15,7 @@ export const DIFFICULTY_LEVELS = [
   "Facile",
   "Intermédiaire",
   "Difficile",
-  "Toute Difficulte",
+  "Toute difficulté",
 ];
 
 import { PlantArticleType } from "@/interface/plantArticleType";

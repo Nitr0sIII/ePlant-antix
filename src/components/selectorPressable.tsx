@@ -1,42 +1,44 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { stylesCss } from "@/styles/styles";
+import { Pressable, StyleProp, Text, ViewStyle } from "react-native";
 
-interface selectorProps {
+interface SelectorProps {
   name: string;
   isSelected: boolean;
   callBack?: () => void;
+  styles?: StyleProp<ViewStyle>;
+  activeColor?: string;
+  activeBorderColor?: string;
+  inactiveColor?: string;
+  inactiveBorderColor?: string;
 }
 
 export default function SelectorPressable({
   name,
   callBack,
   isSelected,
-}: selectorProps) {
-  const styles = StyleSheet.create({
-    button: {
-      backgroundColor: isSelected ? "#3fbb36" : "#c2c2c2",
-      paddingVertical: 14,
-      paddingHorizontal: 24,
-      borderRadius: 12,
-      alignItems: "center",
-      justifyContent: "center",
-      marginVertical: 6,
-      shadowColor: "#4F46E5",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.25,
-      shadowRadius: 6,
-    },
-    text: {
-      color: "white",
-      fontWeight: "bold",
-    },
-  });
-
+  styles,
+  activeColor = "#49c0f8",
+  activeBorderColor = "#2b70c9",
+  inactiveColor = "#e1e6e8",
+  inactiveBorderColor = "#cbd5e1",
+}: SelectorProps) {
   return (
     <Pressable
-      style={styles.button}
-      onPress={() => (callBack ? callBack() : null)}
+      style={[
+        stylesCss.button,
+        {
+          backgroundColor: isSelected ? activeColor : inactiveColor,
+          borderColor: isSelected ? activeBorderColor : inactiveBorderColor,
+        },
+        styles,
+      ]}
+      onPress={callBack}
     >
-      <Text style={styles.text}>{name}</Text>
+      <Text
+        style={[stylesCss.text, { color: isSelected ? "#FFFFFF" : "#334155" }]}
+      >
+        {name}
+      </Text>
     </Pressable>
   );
 }

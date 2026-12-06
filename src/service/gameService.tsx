@@ -14,11 +14,19 @@ export const createWordObject = (word: string, index: number) => ({
   isFound: false,
 });
 
-export const filterPlantArticle =
-  (difficulty: string, category: string[]) => (article: PlantArticleType) => {
-    const matchesDifficulty = !difficulty || article.difficulty === difficulty;
-    const matchesCategory =
-      category.length === 0 || category.includes(article.category);
+export const filterPlantArticles = (
+  articles: PlantArticleType[],
+  difficulty: string,
+  categories: string[],
+) => {
+  const articlesByDifficulty =
+    difficulty && difficulty !== "Toute difficulté"
+      ? articles.filter((article) => article.difficulty === difficulty)
+      : articles;
 
-    return matchesDifficulty && matchesCategory;
-  };
+  return categories.length === 0
+    ? articlesByDifficulty
+    : articlesByDifficulty.filter((article) =>
+        categories.includes(article.category),
+      );
+};
