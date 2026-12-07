@@ -2,17 +2,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { palette } from "../../styles/palette";
 
 const defaultAvatar = "https://via.placeholder.com/150";
-
-export const palette = {
-  background: "#E2E8E2",
-  card: "#FFFFFF",
-  primary: "#355E49",
-  border: "#C8D3C8",
-  textDark: "#242B28",
-  textLight: "#F4F7F5",
-};
 
 export default function Profile() {
   const [minTry, setMinTry] = useState(0);

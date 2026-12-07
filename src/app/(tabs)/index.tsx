@@ -4,11 +4,10 @@ import {
   Text,
   View,
   Pressable,
-  ScrollView,
 } from "react-native";
 import { router } from "expo-router";
 import { PLANT_ARTICLES } from "../../data/data";
-import { palette } from "./profile";
+import { palette } from "../../styles/palette";
 
 export default function index() {
   return (
