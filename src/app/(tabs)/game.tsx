@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
-export default function Home() {
+export default function Game() {
   const [difficulty, setDifficulty] = useState("");
   const [category, setCategory] = useState<string[]>([]);
   const router = useRouter();
