@@ -1,15 +1,36 @@
-import {
-  FlatList,
-  StyleSheet,
-  Text,
-  View,
-  Pressable,
-} from "react-native";
-import { router } from "expo-router";
-import { PLANT_ARTICLES } from "../../data/data";
+import getPlantArticle from "@/api/wikipediaApi";
+import CardCollection from "@/components/cardCollection";
+import { CardCollectionType } from "@/interface/cardCollectionType";
+import { useEffect, useState } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { palette } from "../../styles/palette";
 
 export default function index() {
+  const [allRawPlants, setAllRawPlants] = useState<string[]>([
+    "Banane",
+    "Pomme",
+  ]);
+  const [articleFromPlants, setArticleFromPlants] = useState<
+    CardCollectionType[]
+  >([]);
+
+  useEffect(() => {
+    const fetchAllArticles = async () => {
+      const articles = await Promise.all(
+        allRawPlants.map(async (p) => {
+          const a = await getPlantArticle(p);
+          return {
+            title: a?.title,
+            content: a?.text,
+            image: a?.image,
+          };
+        }),
+      );
+      setArticleFromPlants(articles);
+    };
+
+    fetchAllArticles();
+  }, [allRawPlants]);
   return (
     <View>
       {/* Header Section */}
@@ -26,28 +47,19 @@ export default function index() {
             en bonne santé.
           </Text>
         </View>
-        <View style={styles.card}>
-          <Text style={styles.title}>Mes Plantes</Text>
-          <Text style={styles.description}>
-            Découvrez vos plantes et leurs besoins spécifiques pour les garder
-            en bonne santé.
-          </Text>
-        </View>
       </View>
 
-      {/* Database Section */}
       <View style={styles.containerData}>
         <FlatList
-          data={PLANT_ARTICLES}
-          keyExtractor={(item) => String(item.wikiTitle)}
+          data={articleFromPlants}
+          keyExtractor={(item, index) => `${item.title}-${index}`}
           numColumns={2}
           renderItem={({ item }) => (
-            <Pressable onPress={() => router.push(`/wikidetail/${item.wikiTitle}`)}>
-              <View style={styles.smallCard}>
-                <Text style={styles.smallTitle}>{item.wikiTitle}</Text>
-                <Text style={styles.categoryTag}>{item.category}</Text>
-              </View>
-            </Pressable>
+            <CardCollection
+              title={item.title}
+              content={`${item.content}`}
+              image={`${item.image}`}
+            />
           )}
         />
       </View>
