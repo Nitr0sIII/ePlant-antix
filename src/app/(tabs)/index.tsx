@@ -42,7 +42,7 @@ export default function index() {
           keyExtractor={(item) => String(item.wikiTitle)}
           numColumns={2}
           renderItem={({ item }) => (
-            <Pressable onPress={() => router.push(`/${item.wikiTitle}`)}>
+            <Pressable onPress={() => router.push(`/wikidetail/${item.wikiTitle}`)}>
               <View style={styles.smallCard}>
                 <Text style={styles.smallTitle}>{item.wikiTitle}</Text>
                 <Text style={styles.categoryTag}>{item.category}</Text>
