@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useFocusEffect } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { palette } from "../../styles/palette";
 
@@ -46,9 +47,9 @@ export default function Profile() {
     }
   }
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     loadRecords();
-  }, []);
+  }, []));
 
   return (
     <View style={styles.page}>

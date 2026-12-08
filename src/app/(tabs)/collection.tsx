@@ -1,36 +1,39 @@
 import getPlantArticle from "@/api/wikipediaApi";
 import CardCollection from "@/components/cardCollection";
 import { CardCollectionType } from "@/interface/cardCollectionType";
-import { useEffect, useState } from "react";
+import { useState, useCallback } from "react";
+import { useFocusEffect } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { palette } from "../../styles/palette";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function index() {
-  const [allRawPlants, setAllRawPlants] = useState<string[]>([
-    "Banane",
-    "Pomme",
-  ]);
   const [articleFromPlants, setArticleFromPlants] = useState<
     CardCollectionType[]
   >([]);
 
-  useEffect(() => {
-    const fetchAllArticles = async () => {
-      const articles = await Promise.all(
-        allRawPlants.map(async (p) => {
-          const a = await getPlantArticle(p);
-          return {
-            title: a?.title,
-            content: a?.text,
-            image: a?.image,
-          };
-        }),
-      );
-      setArticleFromPlants(articles);
-    };
+  async function loadPlantsFromStorage() {
 
-    fetchAllArticles();
-  }, [allRawPlants]);
+    const listPlants = await AsyncStorage.getItem("listPlants");
+    const plants: string[] = listPlants ? JSON.parse(listPlants) : [];
+
+    const articles = await Promise.all(
+      plants.map(async (plant) => {
+        const article = await getPlantArticle(plant);
+        return {
+          title: article?.title,
+          content: article?.text,
+          image: article?.image,
+        };
+      }),
+    );
+    setArticleFromPlants(articles);
+  }
+
+  useFocusEffect(useCallback(() => {
+    loadPlantsFromStorage();
+  }, []));
+
   return (
     <View>
       {/* Header Section */}

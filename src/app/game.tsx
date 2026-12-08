@@ -67,7 +67,7 @@ export default function GameScreen() {
 
       const allTitleWordFound = updatedTitle.every((t) => t.isFound);
       if (allTitleWordFound) {
-        await GS.saveRecords(totalTry + 1, seconds);
+        await GS.saveRecords(totalTry + 1, seconds, selectedArticle?.wikiTitle || "");
         setContentWord((prevContent) =>
           prevContent.map((w) => ({
             ...w,
