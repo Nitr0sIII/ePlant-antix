@@ -2,10 +2,10 @@ import { Stack } from "expo-router";
 
 export default function Layout() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="game" />
-      <Stack.Screen name="[wikiTitle]" />
+      <Stack.Screen name="[wikiTitle]"/>
     </Stack>
   );
 }

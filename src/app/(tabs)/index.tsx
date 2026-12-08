@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
-export default function Game() {
+export default function index() {
   const [difficulty, setDifficulty] = useState("");
   const [category, setCategory] = useState<string[]>([]);
   const router = useRouter();
@@ -18,7 +18,7 @@ export default function Game() {
       </View>
 
       <View style={stylesCss.section}>
-        <Text style={stylesCss.title}>Niveau de difficulté</Text>
+        <Text style={stylesCss.title}>Nivxeau de difficulté</Text>
         <View style={stylesCss.row}>
           {DATA.DIFFICULTY_LEVELS.map((level) => (
             <SelectorPressable
@@ -32,18 +32,6 @@ export default function Game() {
           ))}
         </View>
       </View>
-
-      <Pressable
-        style={stylesCss.button}
-        onPress={() =>
-          router.push({
-            pathname: "/wikidetail/[wikiTitle]",
-            params: { wikiTitle: "banane" },
-          })
-        }
-      >
-        <Text style={stylesCss.text}>YO mec</Text>
-      </Pressable>
 
       <View style={stylesCss.section}>
         <Text style={stylesCss.title}>Catégories de plantes</Text>
