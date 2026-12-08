@@ -136,6 +136,7 @@ export default function GameScreen() {
       style={stylesCss.keyboardAvoidingContainer}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 90}
+      /*En attendant qu'on degage le header de react qui decale le input text et le clavier*/
     >
       <View style={stylesCss.gameSafeContainer}>
         <View style={stylesCss.gameHeader}>
