@@ -1,5 +1,6 @@
 import { CardCollectionType } from "@/interface/cardCollectionType";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
 
 export default function CardCollection({
   title,
@@ -9,6 +10,7 @@ export default function CardCollection({
 }: CardCollectionType) {
   return (
     <Pressable
+      onPress={() => router.push(`/wikidetail/${title}`)}
       style={({ pressed }) => [
         styles.cardWrapper,
         pressed && styles.cardPressed,
