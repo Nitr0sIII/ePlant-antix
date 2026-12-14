@@ -43,9 +43,11 @@ export default function GameScreen() {
   const [totalTry, setTotalTry] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [isWin, setIsWin] = useState(false);
+  const [isWordFound, setIsWordFound] = useState(false);
 
   const handleSubmit = async () => {
     if (isWin) return;
+    setIsWordFound(false);
     const normalizedInput = normalizeWord(inputText);
 
     setTotalTry((prev) => prev + 1);
@@ -77,12 +79,14 @@ export default function GameScreen() {
 
         setIsWin(true);
       }
+      setIsWordFound(true);
     } else if (isInContent) {
       setContentWord((prevContent) =>
         prevContent.map((w) =>
           w.word === normalizedInput ? { ...w, isFound: true } : w,
         ),
       );
+      setIsWordFound(true);
     }
 
     setInputText("");
@@ -131,6 +135,8 @@ export default function GameScreen() {
     <KeyboardAvoidingView
       style={stylesCss.keyboardAvoidingContainer}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 90}
+      /*En attendant qu'on degage le header de react qui decale le input text et le clavier*/
     >
       <View style={stylesCss.gameSafeContainer}>
         <View style={stylesCss.gameHeader}>
@@ -212,7 +218,16 @@ export default function GameScreen() {
               returnKeyType="send"
               autoFocus={true}
             />
-            <Pressable style={stylesCss.button} onPress={handleSubmit}>
+            <Pressable
+              style={[
+                stylesCss.button,
+                {
+                  backgroundColor: isWordFound ? "#10B981" : "#d10f0f",
+                  borderColor: isWordFound ? "#059669" : "#960505",
+                },
+              ]}
+              onPress={handleSubmit}
+            >
               <Text style={stylesCss.text}>Valider</Text>
             </Pressable>
           </View>
