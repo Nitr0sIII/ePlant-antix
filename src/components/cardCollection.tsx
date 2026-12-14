@@ -16,11 +16,8 @@ export default function CardCollection({
         pressed && styles.cardPressed,
       ]}
     >
-      {/* Bordure jaune extérieure typique Pokémon */}
       <View style={styles.cardOuterBorder}>
-        {/* Fond intérieur texturé type carte Plante */}
         <View style={styles.cardInner}>
-          {/* En-tête : Nom de la plante + Badge catégorie */}
           <View style={styles.header}>
             <Text style={styles.title} numberOfLines={1}>
               {title}
@@ -32,7 +29,6 @@ export default function CardCollection({
             )}
           </View>
 
-          {/* Cadre de l'illustration avec effet biseauté */}
           <View style={styles.imageFrame}>
             <Image
               style={styles.image}
@@ -40,14 +36,12 @@ export default function CardCollection({
             />
           </View>
 
-          {/* Zone de description / Attaque */}
           <View style={styles.descriptionBox}>
             <Text style={styles.content} numberOfLines={3}>
               {content}
             </Text>
           </View>
 
-          {/* Bas de carte façon rareté */}
           <View style={styles.footer}>
             <Text style={styles.footerText}>● ePlant-antix</Text>
           </View>

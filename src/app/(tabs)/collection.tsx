@@ -1,11 +1,11 @@
 import getPlantArticle from "@/api/wikipediaApi";
 import CardCollection from "@/components/cardCollection";
 import { CardCollectionType } from "@/interface/cardCollectionType";
-import { useState, useCallback } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { palette } from "../../styles/palette";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function index() {
   const [articleFromPlants, setArticleFromPlants] = useState<
@@ -158,41 +158,5 @@ const styles = StyleSheet.create({
     padding: 20,
     borderTopWidth: 1,
     borderTopColor: palette.border,
-  },
-  smallCard: {
-    width: 140,
-    height: 120,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: palette.primary,
-    padding: 10,
-    margin: 10,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: palette.border,
-    marginBottom: 20,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  smallTitle: {
-    fontSize: 15,
-    fontWeight: "700",
-    color: palette.textLight,
-    letterSpacing: -0.2,
-    textAlign: "center",
-  },
-  categoryTag: {
-    fontSize: 11,
-    fontWeight: "700",
-    color: palette.textDark,
-    backgroundColor: palette.background,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
-    marginTop: 8,
-    letterSpacing: 0.3,
   },
 });

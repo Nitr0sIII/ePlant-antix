@@ -179,11 +179,4 @@ export const stylesCss = StyleSheet.create({
     backgroundColor: "#F9FAFB",
     color: "#111827",
   },
-  colorClue: {
-    minHeight: "10px",
-    backgroundColor: "red",
-    minWidth: "10px",
-    padding: 10,
-    margin: 10,
-  },
 });
