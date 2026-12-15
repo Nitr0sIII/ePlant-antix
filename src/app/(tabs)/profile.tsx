@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
 import { useCallback, useState } from "react";
 import { useFocusEffect } from "expo-router";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View, TextInput } from "react-native";
 import { palette } from "../../styles/palette";
 
 const defaultAvatar = "https://via.placeholder.com/150";
@@ -11,12 +11,18 @@ export default function Profile() {
   const [minTry, setMinTry] = useState(0);
   const [minTime, setMinTime] = useState(0);
   const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
+  const [name, setName] = useState("Monster Destroyer");
 
   async function loadRecords() {
     const savedMinTry = await AsyncStorage.getItem("minTry");
+    const savedName = await AsyncStorage.getItem("name");
 
     if (savedMinTry !== null) {
       setMinTry(parseInt(savedMinTry) || 0);
+    }
+
+    if (savedName !== null) {
+      setName(savedName);
     }
 
     const savedMinTime = await AsyncStorage.getItem("minTime");
@@ -59,7 +65,11 @@ export default function Profile() {
           <Text style={styles.buttonText}>Changer la photo</Text>
         </TouchableOpacity>
         <Text style={styles.tag}>JOUEUR</Text>
-        <Text style={styles.name}>Monster Destroyer</Text>
+        <TextInput
+          style={styles.name}
+          value={name}
+          onChangeText={setName}
+        />
       </View>
 
       <View style={styles.box}>
