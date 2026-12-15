@@ -13,6 +13,12 @@ export default function Profile() {
   const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
   const [name, setName] = useState("Monster Destroyer");
 
+  async function saveName(newName: string) {
+    setName(newName);
+
+    await AsyncStorage.setItem("name", newName);
+  }
+
   async function loadRecords() {
     const savedMinTry = await AsyncStorage.getItem("minTry");
     const savedName = await AsyncStorage.getItem("name");
@@ -68,7 +74,7 @@ export default function Profile() {
         <TextInput
           style={styles.name}
           value={name}
-          onChangeText={setName}
+          onChangeText={saveName}
         />
       </View>
 
