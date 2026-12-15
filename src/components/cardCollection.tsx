@@ -1,6 +1,6 @@
 import { CardCollectionType } from "@/interface/cardCollectionType";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CardCollection({
   title,
@@ -16,11 +16,8 @@ export default function CardCollection({
         pressed && styles.cardPressed,
       ]}
     >
-      {/* Bordure jaune extérieure typique Pokémon */}
       <View style={styles.cardOuterBorder}>
-        {/* Fond intérieur texturé type carte Plante */}
         <View style={styles.cardInner}>
-          {/* En-tête : Nom de la plante + Badge catégorie */}
           <View style={styles.header}>
             <Text style={styles.title} numberOfLines={1}>
               {title}
@@ -32,7 +29,6 @@ export default function CardCollection({
             )}
           </View>
 
-          {/* Cadre de l'illustration avec effet biseauté */}
           <View style={styles.imageFrame}>
             <Image
               style={styles.image}
@@ -40,14 +36,12 @@ export default function CardCollection({
             />
           </View>
 
-          {/* Zone de description / Attaque */}
           <View style={styles.descriptionBox}>
             <Text style={styles.content} numberOfLines={3}>
               {content}
             </Text>
           </View>
 
-          {/* Bas de carte façon rareté */}
           <View style={styles.footer}>
             <Text style={styles.footerText}>● ePlant-antix</Text>
           </View>
@@ -60,10 +54,7 @@ export default function CardCollection({
 const styles = StyleSheet.create({
   cardWrapper: {
     flex: 1,
-    margin: 6,
-    maxWidth: "47%",
     borderRadius: 12,
-    overflow: "hidden",
   },
   cardPressed: {
     transform: [{ scale: 0.97 }],
@@ -71,7 +62,7 @@ const styles = StyleSheet.create({
   cardOuterBorder: {
     backgroundColor: "#F6D03E",
     borderRadius: 12,
-    padding: 6,
+    padding: 5,
   },
   cardInner: {
     backgroundColor: "#A8D59D",
