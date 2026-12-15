@@ -40,17 +40,30 @@ export default function GameScreen() {
   const [titleWord, setTitleWord] = useState<WordType[]>([]);
   const [contentWord, setContentWord] = useState<WordType[]>([]);
   const [inputText, setInputText] = useState("");
+  const [enteredWords, setEnteredWords] = useState<string[]>([]);
   const [totalTry, setTotalTry] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [isWin, setIsWin] = useState(false);
   const [isWordFound, setIsWordFound] = useState(false);
+  const [isWordRepeated, setIsWordRepeated] = useState(false);
 
   const handleSubmit = async () => {
     if (isWin) return;
     setIsWordFound(false);
+    setIsWordRepeated(false);
     const normalizedInput = normalizeWord(inputText);
 
     setTotalTry((prev) => prev + 1);
+
+    if (normalizedInput && enteredWords.includes(normalizedInput)) {
+      setIsWordRepeated(true);
+      setInputText("");
+      return;
+    }
+
+    if (normalizedInput) {
+      setEnteredWords((prev) => [...prev, normalizedInput]);
+    }
 
     const isInTitle = titleWord.some((w) => w.word === normalizedInput);
     const isInContent = contentWord.some((w) => w.word === normalizedInput);
@@ -226,8 +239,16 @@ export default function GameScreen() {
               style={[
                 stylesCss.button,
                 {
-                  backgroundColor: isWordFound ? "#10B981" : "#d10f0f",
-                  borderColor: isWordFound ? "#059669" : "#960505",
+                  backgroundColor: isWordRepeated
+                    ? "#F59E0B"
+                    : isWordFound
+                      ? "#10B981"
+                      : "#d10f0f",
+                  borderColor: isWordRepeated
+                    ? "#D97706"
+                    : isWordFound
+                      ? "#059669"
+                      : "#960505",
                 },
               ]}
               onPress={handleSubmit}
