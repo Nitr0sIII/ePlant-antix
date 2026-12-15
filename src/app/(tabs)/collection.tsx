@@ -7,7 +7,7 @@ import { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { palette } from "../../styles/palette";
 
-export default function index() {
+export default function Index() {
   const [articleFromPlants, setArticleFromPlants] = useState<
     CardCollectionType[]
   >([]);
@@ -37,7 +37,7 @@ export default function index() {
 
   const totalPlants = articleFromPlants.length;
 
-  return (
+  const renderHeader = () => (
     <View>
       {/* Header Section */}
       <View style={styles.header}>
@@ -61,25 +61,38 @@ export default function index() {
         </View>
       </View>
 
-      <View style={styles.containerData}>
-        <FlatList
-          data={articleFromPlants}
-          keyExtractor={(item, index) => `${item.title}-${index}`}
-          numColumns={2}
-          renderItem={({ item }) => (
+      <View style={styles.sectionDivider} />
+    </View>
+  );
+
+  return (
+    <View style={styles.screen}>
+      <FlatList
+        data={articleFromPlants}
+        keyExtractor={(item, index) => `${item.title}-${index}`}
+        numColumns={2}
+        ListHeaderComponent={renderHeader}
+        contentContainerStyle={styles.listContent}
+        columnWrapperStyle={styles.row}
+        renderItem={({ item }) => (
+          <View style={styles.itemWrapper}>
             <CardCollection
               title={item.title}
               content={`${item.content}`}
               image={`${item.image}`}
             />
-          )}
-        />
-      </View>
+          </View>
+        )}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: palette.background,
+  },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -153,10 +166,22 @@ const styles = StyleSheet.create({
     opacity: 0.9,
     textAlign: "left",
   },
-  containerData: {
-    backgroundColor: palette.background,
-    padding: 20,
+  sectionDivider: {
     borderTopWidth: 1,
     borderTopColor: palette.border,
+    marginTop: 8,
+  },
+  listContent: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 32,
+  },
+  row: {
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  itemWrapper: {
+    flex: 1,
+    marginBottom: 12,
   },
 });

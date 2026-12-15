@@ -1,6 +1,6 @@
 import { CardCollectionType } from "@/interface/cardCollectionType";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CardCollection({
   title,
@@ -54,10 +54,7 @@ export default function CardCollection({
 const styles = StyleSheet.create({
   cardWrapper: {
     flex: 1,
-    margin: 6,
-    maxWidth: "47%",
     borderRadius: 12,
-    overflow: "hidden",
   },
   cardPressed: {
     transform: [{ scale: 0.97 }],
@@ -65,7 +62,7 @@ const styles = StyleSheet.create({
   cardOuterBorder: {
     backgroundColor: "#F6D03E",
     borderRadius: 12,
-    padding: 6,
+    padding: 5,
   },
   cardInner: {
     backgroundColor: "#A8D59D",
